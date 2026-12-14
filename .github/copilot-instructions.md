@@ -32,7 +32,7 @@ Chaque session repart des fichiers produits par les étapes précédentes : ne j
 qui n'est pas écrit dans le dépôt.
 
 ## Histoire fictive (référence commune)
-« **Les Délices Boréals** » est une petite épicerie fine québécoise qui veut permettre à ses clients
+« **Épicerie fine Zava** » est un petit commerce québécois qui veut permettre à ses clients
 de composer un panier en ligne avant de passer en caisse. Toute la documentation et les données de
 démonstration (produits, prix, codes promo) doivent rester cohérentes avec cette histoire.
 

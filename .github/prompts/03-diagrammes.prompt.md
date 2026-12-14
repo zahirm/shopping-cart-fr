@@ -11,7 +11,7 @@ Pour chaque étape : une phrase « **Pourquoi ce diagramme ?** », le bloc ```` 
 puis 2-3 phrases « **Ce qu'on y lit** » qui citent les `BES`, `CU` ou `RG` concernés.
 
 ## Étapes
-1. **Contexte** (`flowchart LR`) — le client, le site du panier, l'équipe des Délices Boréals.
+1. **Contexte** (`flowchart LR`) — le client, le site du panier, l'équipe de l'Épicerie fine Zava.
 2. **Cas d'usage** (`flowchart LR`) — l'acteur client relié à chaque `CU`. Les cas d'usage sont
    des **options côte à côte**, pas un flux : relier l'acteur aux `CU` par des traits sans flèche (`---`).
 3. **Séquence « ajouter un produit et voir le total »** (`sequenceDiagram`) — construite en **3 versions** :

@@ -16,7 +16,7 @@ Implémente la logique métier dans `src/Panier.Domaine` en suivant :
 ## À faire
 1. Types du domaine (`record` pour les valeurs), montants en **centimes entiers**.
 2. Un catalogue en mémoire de 8 produits cohérents avec l'histoire, incluant *Sirop d'érable ambré* (1 850 ¢)
-   et *Fromage Le Riopelle* (1 600 ¢), certains marqués « Nouveau » ou « Populaire ».
+   et *Fromage cendré du terroir* (1 600 ¢), certains marqués « Nouveau » ou « Populaire ».
 3. Le panier : ajouter, augmenter, diminuer, retirer, appliquer / retirer un code promo, calculer le récapitulatif.
 4. Erreurs explicites : quantité hors limites, produit inconnu, code promo invalide.
 5. Confirmation : produit un numéro de commande lisible (ex. `DB-2026-0001`) et vide le panier.

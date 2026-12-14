@@ -9,7 +9,7 @@ C'est une étape **d'analyse** : n'écris **aucun code**.
 
 ## Contenu attendu
 1. **Introduction** (3-4 phrases) : à quoi sert ce document et comment il se relie au besoin.
-2. **Acteurs** : le client, l'équipe des Délices Boréals, et tout système externe mentionné.
+2. **Acteurs** : le client, l'équipe de l'Épicerie fine Zava, et tout système externe mentionné.
 3. **Cas d'usage** `CU-01`, `CU-02`, … — un par intention du client. Pour chacun :
    - Objectif, acteur, besoins liés (`BES-nn`)
    - Préconditions

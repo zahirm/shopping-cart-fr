@@ -1,4 +1,4 @@
-# Panier « Les Délices Boréals » — Démo GitHub Copilot de A à Z
+# Panier « Épicerie fine Zava » — Démo GitHub Copilot de A à Z
 
 Une démo guidée pour montrer à des équipes qui apprennent **GitHub Copilot** comment passer
 d'un **document de besoin** à une **matrice d'écart**, une étape à la fois, en passant par les cas d'usage,

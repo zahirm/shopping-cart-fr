@@ -9,7 +9,7 @@ Construis l'interface dans `src/Panier.Web` en utilisant **uniquement** le domai
 [copilot-instructions.md](../copilot-instructions.md).
 
 ## Écran attendu (une seule page)
-- **En-tête** : nom « Les Délices Boréals », slogan court, bandeau en dégradé indigo → cyan.
+- **En-tête** : nom « Épicerie fine Zava », slogan court, bandeau en dégradé indigo → cyan.
 - **Catalogue** (`BES-01`) : grille de cartes arrondies — nom, description, prix, étiquette pilule
   « Nouveau » / « Populaire », bouton « Ajouter » (`BES-02`).
 - **Panneau panier** toujours visible (à droite sur grand écran, en bas sur téléphone) :
