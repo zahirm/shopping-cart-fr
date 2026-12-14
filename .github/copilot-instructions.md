@@ -35,6 +35,9 @@ qui n'est pas écrit dans le dépôt.
 « **Épicerie fine Zava** » est un petit commerce québécois qui veut permettre à ses clients
 de composer un panier en ligne avant de passer en caisse. Toute la documentation et les données de
 démonstration (produits, prix, codes promo) doivent rester cohérentes avec cette histoire.
+Tous les noms sont **fictifs** : ne jamais utiliser le nom d'une vraie entreprise, d'une vraie marque,
+d'un vrai produit de marque ou d'une vraie personne. Préférer des noms génériques
+(ex. : « Sirop d'érable ambré », « Fromage cendré du terroir »).
 
 ## Identifiants de traçabilité (obligatoires)
 | Préfixe   | Signification           | Exemple   | Où                                 |
