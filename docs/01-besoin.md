@@ -1,7 +1,7 @@
 # Document de besoin — Panier en ligne « Épicerie fine Zava »
 
 > **Statut :** version 1.0 — remis par le client au début du projet.
-> **Auteure :** Marie-Ève Tremblay, propriétaire de l'Épicerie fine Zava.
+> **Auteure :** la propriétaire de l'Épicerie fine Zava (entreprise et personnage fictifs).
 > Ce document est le **point de départ** de la démo : tout ce qui suit (cas d'usage, diagrammes, code,
 > tests, traçabilité, matrice d'écart) doit pouvoir être relié à un besoin `BES-nn` ci-dessous.
 
@@ -10,7 +10,7 @@
 ## 1. Le contexte
 
 L'Épicerie fine Zava est un petit commerce de Québec. On vend des produits du terroir :
-sirop d'érable, fromages, confitures, thés boréals, chocolats.
+sirop d'érable, fromages, confitures, thés et tisanes, chocolats.
 
 Aujourd'hui, les clients nous écrivent par courriel ou par téléphone pour commander.
 On note tout à la main, on se trompe parfois dans les totaux, et on perd des ventes

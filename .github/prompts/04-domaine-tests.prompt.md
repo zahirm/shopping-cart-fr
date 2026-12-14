@@ -19,7 +19,7 @@ Implémente la logique métier dans `src/Panier.Domaine` en suivant :
    et *Fromage cendré du terroir* (1 600 ¢), certains marqués « Nouveau » ou « Populaire ».
 3. Le panier : ajouter, augmenter, diminuer, retirer, appliquer / retirer un code promo, calculer le récapitulatif.
 4. Erreurs explicites : quantité hors limites, produit inconnu, code promo invalide.
-5. Confirmation : produit un numéro de commande lisible (ex. `DB-2026-0001`) et vide le panier.
+5. Confirmation : produit un numéro de commande lisible (ex. `ZAVA-2026-0001`) et vide le panier.
 
 ## Tests (`tests/Panier.Domaine.Tests`)
 - Chaque méthode de test porte `[Trait("Exigence", "RG-nn")]` (ou `CU-nn`) **et** `[Trait("Test", "TST-nn")]`.
