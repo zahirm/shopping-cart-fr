@@ -43,11 +43,13 @@ d'un vrai produit de marque ou d'une vraie personne. Préférer des noms génér
 | Préfixe   | Signification           | Exemple   | Où                                 |
 |-----------|-------------------------|-----------|------------------------------------|
 | `BES-nn`  | Besoin d'affaires       | `BES-03`  | `docs/02-cas-usage.md`             |
+| `CTR-nn`  | Contrainte              | `CTR-02`  | `docs/02-cas-usage.md`             |
+| `CRS-nn`  | Critère de réussite     | `CRS-01`  | `docs/02-cas-usage.md`             |
 | `CU-nn`   | Cas d'usage             | `CU-02`   | `docs/02-cas-usage.md`             |
 | `RG-nn`   | Règle de gestion        | `RG-05`   | `docs/02-cas-usage.md`             |
 | `TST-nn`  | Test automatisé         | `TST-07`  | `tests/` (attribut `[Trait]`)      |
 
-- `docs/01-besoin.md` reste **brut** (notes de la cliente, sans identifiants) : ne jamais le restructurer.
+- `docs/01-besoin.md` reste **brut** (courriel de la cliente, sans sections ni identifiants) : ne jamais le restructurer.
   Les `BES` sont attribués à l'étape 2, chacun avec une citation exacte du besoin brut.
 - Chaque `CU` référence au moins un `BES`. Chaque `RG` référence un `CU`.
 - Chaque test porte `[Trait("Exigence", "RG-nn")]` (ou `CU-nn`) et `[Trait("Test", "TST-nn")]`.

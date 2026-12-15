@@ -26,7 +26,7 @@ Implémente la logique métier dans `src/Panier.Domaine` en suivant :
 ## Tests (`tests/Panier.Domaine.Tests`)
 - Chaque méthode de test porte `[Trait("Exigence", "RG-nn")]` (ou `CU-nn`) **et** `[Trait("Test", "TST-nn")]`.
 - Pour chaque règle : cas nominal, limites (`[Theory]`, ex. 1 / 10 / 11 unités, 74,99 $ / 75,00 $) et cas d'échec.
-- Un test d'acceptation qui reproduit **exactement** l'exemple de l'annexe du besoin : total **66,28 $**.
+- Un test d'acceptation qui reproduit **exactement** l'exemple d'acceptation de `02-cas-usage.md` : total **66,28 $**.
 
 ## Vérification
 - `dotnet test` : tous les tests passent.

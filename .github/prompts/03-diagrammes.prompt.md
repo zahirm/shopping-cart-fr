@@ -22,7 +22,7 @@ puis 2-3 phrases « **Ce qu'on y lit** » qui citent les `BES`, `CU` ou `RG` con
    calculateur de taxes. Montants en **centimes entiers**. Ce modèle servira de plan pour l'étape 4.
 5. **Cycle de vie du panier** (`stateDiagram-v2`) — vide, en cours, commande confirmée (puis retour à vide).
 6. **Ordre de calcul du total** (`flowchart TD`) — sous-total → rabais → livraison → TPS/TVQ → total,
-   avec l'exemple de l'annexe (66,28 $) en note.
+   avec l'exemple d'acceptation de `02-cas-usage.md` (66,28 $) en note.
 
 ## Règles
 - Flèches uniquement pour de vrais flux. Libellés courts, en français.

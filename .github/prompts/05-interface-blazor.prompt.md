@@ -32,4 +32,4 @@ Construis l'interface dans `src/Panier.Web` en utilisant **uniquement** le domai
 
 ## Vérification
 - `dotnet test` : tous les tests passent.
-- `dotnet run --project src/Panier.Web`, ouvre la page et rejoue l'exemple de l'annexe : le total affiché doit être **66,28 $**.
+- `dotnet run --project src/Panier.Web`, ouvre la page et rejoue l'exemple d'acceptation de `02-cas-usage.md` : le total affiché doit être **66,28 $**.

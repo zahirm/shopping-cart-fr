@@ -44,9 +44,10 @@ Pour chaque étape :
 | 7     | `/07-matrice-ecart`    | Ce qui est livré, partiel ou manquant par rapport au besoin |
 
 > **À savoir :**
-> - Dans le besoin, la section « Nos besoins » est volontairement écrite en vrac, comme de vraies notes
->   de cliente. Le prompt `/02-cas-usage` montre comment Copilot la transforme en besoins numérotés (`BES-nn`).
-> - Les notes contiennent deux demandes (panier conservé, courriel de confirmation) que le sprint 1 ne livre pas
+> - Le besoin est volontairement un courriel écrit en vrac, sans sections ni numéros, comme un vrai message
+>   de cliente. Le prompt `/02-cas-usage` montre comment Copilot en extrait les besoins (`BES`), contraintes,
+>   critères de réussite, cas d'usage et règles.
+> - Le courriel contient deux demandes (panier conservé, courriel de confirmation) que le sprint 1 ne livre pas
 >   volontairement. La matrice d'écart doit les faire ressortir : c'est le moment fort de la démo.
 
 ## Exécuter localement (après l'étape 1)

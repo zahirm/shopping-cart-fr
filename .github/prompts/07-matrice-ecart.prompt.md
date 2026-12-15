@@ -15,7 +15,7 @@ Sources : [01-besoin.md](../../docs/01-besoin.md), [02-cas-usage.md](../../docs/
 2. **Matrice** — une ligne par besoin `BES` défini dans `docs/02-cas-usage.md` :
    | Besoin | Statut | Preuve (CU / RG / TST) | Écart constaté | Action recommandée |
    Statuts : ✅ Couvert · 🟡 Partiel · ❌ Non livré.
-3. **Contraintes et critères de réussite** (sections 4 et 6 du besoin) évalués de la même façon.
+3. **Contraintes** (`CTR`) **et critères de réussite** (`CRS`) de `02-cas-usage.md` évalués de la même façon.
 4. **Graphique Mermaid** (`pie`) de la répartition des statuts.
 5. **Prochaines étapes** : liste priorisée des écarts à combler (ex. sprint 2).
 
