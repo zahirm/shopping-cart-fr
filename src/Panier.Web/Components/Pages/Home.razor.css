@@ -1,0 +1,53 @@
+.lien-panier { display: inline-block; margin: 1rem 5%; font-weight: 600; }
+.entete { padding: 2rem 5% 2.5rem; color: var(--cp-accent-fg); background: linear-gradient(115deg, var(--cp-accent), var(--cp-cyan)); }
+h1 { margin: 1rem 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; }
+.entete p { max-width: 48rem; line-height: 1.6; }
+.precision { font-size: .9rem; }
+.etiquette { display: inline-block; border-radius: 2rem; padding: .3rem .7rem; font-size: .8rem; font-weight: 600; color: var(--cp-accent); background: var(--cp-accent-soft); }
+.boutique { display: grid; grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem); align-items: start; gap: 2rem; max-width: 90rem; padding: 2rem 5%; margin: auto; }
+h2 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+h3 { font-size: 1.1rem; margin: .5rem 0; overflow-wrap: anywhere; }
+.produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.carte-produit, .panier { padding: 1.5rem; border: 1px solid var(--cp-border); border-radius: 1rem; background: var(--cp-surface); box-shadow: var(--cp-shadow); min-width: 0; }
+.carte-produit { display: flex; flex-direction: column; align-items: start; }
+.carte-produit p { color: var(--cp-text-muted); line-height: 1.6; }
+.carte-produit .prix { color: var(--cp-accent); font-weight: 700; font-size: 1.4rem; margin-top: auto; }
+button, input { min-height: 2.75rem; border: 1px solid var(--cp-border); border-radius: .625rem; padding: .6rem .8rem; }
+button { background: var(--cp-surface); color: var(--cp-accent); font-weight: 600; }
+button:hover { background: var(--cp-accent-soft); }
+.principal { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+.principal:hover { background: var(--cp-accent-hover); }
+.principal:disabled { background: var(--cp-accent-soft); color: var(--cp-text-muted); border-color: var(--cp-border); }
+.note, .vide, .lignes p { font-size: .9rem; line-height: 1.6; color: var(--cp-text-muted); }
+.retour { color: var(--cp-accent); line-height: 1.5; }
+.retour:empty, .message:empty { display: none; }
+.lignes { list-style: none; padding: 0; margin: 0; }
+.lignes li { padding: 1rem 0; border-bottom: 1px solid var(--cp-border); }
+.ligne-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.quantite { display: flex; align-items: center; gap: .8rem; }
+.quantite button { min-width: 2.75rem; }
+.retirer { margin-left: auto; }
+.promotion { margin-top: 1.5rem; }
+.promotion label { display: block; font-weight: 600; margin-bottom: .5rem; }
+.saisie-code { display: flex; gap: .5rem; }
+.saisie-code input { width: 100%; min-width: 0; color: var(--cp-text); background: var(--cp-surface); }
+.message { padding: .75rem; border-radius: .625rem; line-height: 1.5; border: 1px solid currentColor; }
+.succes { background: var(--cp-success-soft); color: var(--cp-success); }
+.erreur { background: var(--cp-danger-soft); color: var(--cp-danger); }
+[aria-invalid="true"] { border-color: var(--cp-danger); }
+.montants { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; margin-top: 1.5rem; font-size: .95rem; }
+dt, dd { margin: 0; }
+dd { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gratuite { display: block; margin-top: .25rem; color: var(--cp-success); background: var(--cp-success-soft); }
+.total { border-top: 1px solid var(--cp-border); padding-top: 1rem; font-weight: 700; font-size: 1.35rem; }
+.commander { width: 100%; margin-top: 1rem; }
+
+@media (max-width: 800px) {
+    .boutique { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .entete { padding-top: 1.5rem; }
+}
+
+@media (max-width: 380px) {
+    .carte-produit, .panier { padding: 1rem; }
+    .saisie-code { flex-wrap: wrap; }
+}

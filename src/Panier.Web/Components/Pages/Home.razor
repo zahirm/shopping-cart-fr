@@ -1,0 +1,184 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using System.Globalization
+@using Panier.Domaine
+@using PanierMetier = global::Panier.Domaine.Panier
+@inject PanierMetier PanierCourant
+@inject ILogger<Home> Journal
+
+<PageTitle>Mon panier — Épicerie de démonstration</PageTitle>
+
+<a class="lien-panier" href="#panier" @onclick="AllerAuPanier" @onclick:preventDefault>Aller au panier</a>
+<header class="entete">
+    <span class="etiquette">Épicerie de démonstration</span>
+    <h1>De bons produits.<br />Un total sans surprise.</h1>
+    <p>Composez votre panier et consultez les montants, livraison et taxes comprises.</p>
+    <p class="precision">Catalogue fictif, non validé par la cliente. Aucune commande réelle n'est envoyée.</p>
+</header>
+
+<main class="boutique">
+    <section aria-labelledby="titre-produits">
+        <h2 id="titre-produits">Nos produits</h2>
+        <div class="produits">
+            @foreach (Produit produit in CatalogueDemonstration.Produits)
+            {
+                <article class="carte-produit" @key="produit.Identifiant" data-produit="@produit.Identifiant">
+                    @if (produit.Etiquette is not null)
+                    {
+                        <span class="etiquette">@produit.Etiquette</span>
+                    }
+                    <h3>@produit.Nom</h3>
+                    <p>@produit.Description</p>
+                    <p class="prix">@Dollars(produit.PrixCentimes)</p>
+                    <button type="button" class="principal" @onclick="() => Ajouter(produit)"
+                            aria-label="@($"Ajouter au panier : {produit.Nom}")">Ajouter au panier</button>
+                </article>
+            }
+        </div>
+        <p class="note">Sans compte et sans paiement en ligne.</p>
+    </section>
+
+    <aside id="panier" class="panier" aria-labelledby="titre-panier" tabindex="-1" @ref="panneauPanier">
+        <h2 id="titre-panier">Mon panier</h2>
+        <p role="status" class="retour">@messagePanier</p>
+        @if (PanierCourant.Lignes.Count == 0)
+        {
+            <p class="vide">Votre panier est vide. Choisissez un produit pour commencer.</p>
+        }
+        else
+        {
+            <ul class="lignes">
+                @foreach (LignePanier ligne in PanierCourant.Lignes)
+                {
+                    <li @key="ligne.Produit.Identifiant" data-ligne="@ligne.Produit.Identifiant">
+                        <h3>@ligne.Produit.Nom</h3>
+                        <p>@Dollars(ligne.Produit.PrixCentimes) l'unité</p>
+                        <div class="ligne-actions">
+                            <div class="quantite">
+                                <button type="button" @onclick="() => Diminuer(ligne)"
+                                        aria-label="@($"Diminuer la quantité : {ligne.Produit.Nom}")">−</button>
+                                <span data-quantite aria-label="Quantité">@ligne.Quantite</span>
+                                <button type="button" @onclick="() => Ajouter(ligne.Produit)"
+                                        aria-label="@($"Augmenter la quantité : {ligne.Produit.Nom}")">+</button>
+                            </div>
+                            <strong data-montant-ligne>@Dollars(ligne.MontantCentimes)</strong>
+                            <button type="button" class="retirer" @onclick="() => Retirer(ligne)"
+                                    aria-label="@($"Retirer du panier : {ligne.Produit.Nom}")">Retirer</button>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+
+        <form class="promotion" @onsubmit="AppliquerCode" @onsubmit:preventDefault>
+            <label for="code-promo">Code promo</label>
+            <div class="saisie-code">
+                <input id="code-promo" @bind="codeSaisi" aria-describedby="aide-code retour-code"
+                       aria-invalid="@(codeRefuse ? "true" : "false")" />
+                <button type="submit">Appliquer</button>
+            </div>
+            <p id="aide-code" class="note">Saisissez le code exactement comme il vous a été communiqué.</p>
+            <p id="retour-code" role="status" class="@(codeRefuse ? "message erreur" : "message succes")">@messageCode</p>
+        </form>
+        @if (PanierCourant.CodePromoActif)
+        {
+            <button type="button" class="retirer-code" @onclick="RetirerCode">Retirer le code promo actif</button>
+        }
+
+        @{ Montants montants = PanierCourant.CalculerMontants(); }
+        <div aria-live="polite" aria-atomic="true">
+            <dl class="montants">
+                <dt>Sous-total</dt><dd data-montant="sous-total">@Dollars(montants.SousTotalCentimes)</dd>
+                @if (PanierCourant.CodePromoActif)
+                {
+                    <dt>Rabais</dt><dd data-montant="rabais">@Dollars(montants.RabaisCentimes)</dd>
+                    <dt>Produits après rabais</dt><dd data-montant="produits">@Dollars(montants.ProduitsApresRabaisCentimes)</dd>
+                }
+                <dt>Livraison</dt>
+                <dd data-montant="livraison">
+                    @Dollars(montants.LivraisonCentimes)
+                    @if (PanierCourant.Lignes.Count > 0 && montants.LivraisonCentimes == 0)
+                    {
+                        <span class="etiquette gratuite">Gratuite</span>
+                    }
+                </dd>
+                <dt>Base taxable</dt><dd data-montant="base">@Dollars(montants.BaseTaxableCentimes)</dd>
+                <dt>TPS</dt><dd data-montant="tps">@Dollars(montants.TpsCentimes)</dd>
+                <dt>TVQ</dt><dd data-montant="tvq">@Dollars(montants.TvqCentimes)</dd>
+                <dt class="total">Total</dt><dd class="total" data-montant="total">@Dollars(montants.TotalCentimes)</dd>
+            </dl>
+        </div>
+        <button type="button" class="principal commander" disabled aria-describedby="etat-commande">Passer la commande</button>
+        <p id="etat-commande" class="note">Commande indisponible : la finalisation et le numéro de commande ne sont pas encore réalisés.</p>
+        <p class="note">Le panier n'est pas conservé après fermeture. La conservation et le courriel de confirmation sont reportés à une livraison ultérieure.</p>
+    </aside>
+</main>
+
+@code {
+    private static readonly CultureInfo CultureQuebec = CultureInfo.GetCultureInfo("fr-CA");
+    private string codeSaisi = "";
+    private string messageCode = "";
+    private string messagePanier = "";
+    private bool codeRefuse;
+    private ElementReference panneauPanier;
+
+    private static string Dollars(long centimes) => (centimes / 100m).ToString("C2", CultureQuebec);
+
+    private async Task AllerAuPanier() => await panneauPanier.FocusAsync();
+
+    private void Ajouter(Produit produit)
+    {
+        try
+        {
+            PanierCourant.Ajouter(produit);
+            messagePanier = $"{produit.Nom} : ajouté au panier.";
+        }
+        catch (InvalidOperationException erreur)
+        {
+            messagePanier = erreur.Message;
+            Journal.LogInformation("Ajout refusé : plafond de quantité atteint.");
+        }
+    }
+
+    private void Diminuer(LignePanier ligne)
+    {
+        PanierCourant.Diminuer(ligne.Produit.Identifiant);
+        messagePanier = $"{ligne.Produit.Nom} : quantité diminuée.";
+    }
+
+    private void Retirer(LignePanier ligne)
+    {
+        PanierCourant.Retirer(ligne.Produit.Identifiant);
+        messagePanier = $"{ligne.Produit.Nom} : retiré du panier.";
+    }
+
+    private void AppliquerCode()
+    {
+        try
+        {
+            PanierCourant.AppliquerCode(codeSaisi);
+            codeRefuse = false;
+            messageCode = "Code accepté. Le rabais est actif.";
+        }
+        catch (ArgumentException)
+        {
+            codeRefuse = true;
+            messageCode = "Ce code ne fonctionne pas.";
+            Journal.LogInformation("Code promotionnel refusé.");
+        }
+        catch (InvalidOperationException erreur)
+        {
+            codeRefuse = true;
+            messageCode = $"{erreur.Message} Retirez le code actif avant une autre saisie.";
+            Journal.LogWarning("Traitement promotionnel bloqué : décision métier manquante.");
+        }
+    }
+
+    private void RetirerCode()
+    {
+        PanierCourant.RetirerCode();
+        codeSaisi = "";
+        codeRefuse = false;
+        messageCode = "Code retiré. Aucun rabais actif.";
+    }
+}

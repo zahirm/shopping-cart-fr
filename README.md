@@ -60,3 +60,13 @@ dotnet build
 dotnet test
 dotnet run --project src/Panier.Web
 ```
+
+### Interface du sprint 1 (étape 7)
+
+Le catalogue fictif, les quantités, le code promo et les montants sont utilisables sur la même page.
+La finalisation reste indisponible : le domaine ne fournit pas encore de commande ni de numéro.
+La conservation du panier et le courriel sont reportés, sans être retirés du besoin initial.
+
+1. Lancez l'application avec la commande ci-dessus et ouvrez l'adresse indiquée dans le terminal.
+2. Ajoutez les produits, ajustez les quantités et appliquez le code du scénario A.
+3. Consultez les [liens CU → interface → tests et les résultats de vérification](docs/04-cas-usage.md#8-interface-du-sprint-1--étape-7).

@@ -1,0 +1,28 @@
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", sans-serif;
+    --cp-bg: #f1f5fb;
+    --cp-surface: #fff;
+    --cp-text: #17243b;
+    --cp-text-muted: #46556d;
+    --cp-border: #b7c5d8;
+    --cp-accent: #3730a3;
+    --cp-accent-hover: #29227c;
+    --cp-accent-soft: #e8eafd;
+    --cp-cyan: #087c91;
+    --cp-success: #166338;
+    --cp-success-soft: #e5f6ec;
+    --cp-danger: #9f2435;
+    --cp-danger-soft: #fff0f2;
+    --cp-shadow: 0 8px 28px #17243b0d;
+    --cp-accent-fg: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); }
+button, input { font: inherit; }
+button, a, input { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 4px; }
+a { color: var(--cp-accent); }
+button:disabled { cursor: not-allowed; }
