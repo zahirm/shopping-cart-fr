@@ -10,21 +10,21 @@ Construis l'interface dans `src/Panier.Web` en utilisant **uniquement** le domai
 
 ## Écran attendu (une seule page)
 - **En-tête** : nom « Épicerie fine Zava », slogan court, bandeau en dégradé indigo → cyan.
-- **Catalogue** (`BES-01`) : grille de cartes arrondies — nom, description, prix, étiquette pilule
-  « Nouveau » / « Populaire », bouton « Ajouter » (`BES-02`).
+- **Catalogue** : grille de cartes arrondies — nom, description, prix, étiquette pilule
+  « Nouveau » / « Populaire », bouton « Ajouter ».
 - **Panneau panier** toujours visible (à droite sur grand écran, en bas sur téléphone) :
-  - lignes avec boutons − / + et « Retirer » (`BES-03`), bouton + désactivé à 10 unités ;
-  - champ code promo avec message de succès ou d'erreur clair (`BES-04`) ;
-  - récapitulatif : sous-total, rabais, livraison (« Gratuite » si applicable), TPS, TVQ, **total** (`BES-05` à `BES-07`) ;
+  - lignes avec boutons − / + et « Retirer », bouton + désactivé à 10 unités ;
+  - champ code promo avec message de succès ou d'erreur clair ;
+  - récapitulatif : sous-total, rabais, livraison (« Gratuite » si applicable), TPS, TVQ, **total** ;
   - indice « Plus que X $ pour la livraison gratuite » ;
-  - bouton « Passer la commande » → message de confirmation avec le numéro de commande (`BES-08`).
+  - bouton « Passer la commande » → message de confirmation avec le numéro de commande.
 - État vide accueillant (« Votre panier est vide ») quand il n'y a rien.
 
 ## Contraintes
 - Culture `fr-CA` pour l'affichage des montants (`12,50 $`).
 - CSS isolé (`*.razor.css`), aucune bibliothèque UI externe ni CDN.
 - Accessible : `aria-label` sur les boutons-icônes, focus visible, contraste suffisant.
-- `BES-09` et `BES-10` restent **hors sprint** : ne pas les implémenter.
+- Le panier conservé et le courriel de confirmation restent **hors sprint** : ne pas les implémenter.
 
 ## Tests (`tests/Panier.Web.Tests`, bUnit)
 - Traits `[Trait("Exigence", "CU-nn")]` et `[Trait("Test", "TST-nn")]` (continuer la numérotation de l'étape 4).

@@ -21,7 +21,7 @@ Chaque étape est un fichier de prompt sous `.github/prompts/`, exécuté dans *
 | Ordre | Prompt                 | Produit                                          |
 |-------|------------------------|--------------------------------------------------|
 | 1     | `/01-fondations`       | Solution .NET 8, projets vides                   |
-| 2     | `/02-cas-usage`        | `docs/02-cas-usage.md` (CU + RG)                 |
+| 2     | `/02-cas-usage`        | `docs/02-cas-usage.md` (BES + CU + RG)           |
 | 3     | `/03-diagrammes`       | `docs/03-diagrammes.md` (Mermaid)                |
 | 4     | `/04-domaine-tests`    | `src/Panier.Domaine` + tests xUnit               |
 | 5     | `/05-interface-blazor` | `src/Panier.Web` + tests bUnit                   |
@@ -42,11 +42,13 @@ d'un vrai produit de marque ou d'une vraie personne. Préférer des noms génér
 ## Identifiants de traçabilité (obligatoires)
 | Préfixe   | Signification           | Exemple   | Où                                 |
 |-----------|-------------------------|-----------|------------------------------------|
-| `BES-nn`  | Besoin d'affaires       | `BES-03`  | `docs/01-besoin.md`                |
+| `BES-nn`  | Besoin d'affaires       | `BES-03`  | `docs/02-cas-usage.md`             |
 | `CU-nn`   | Cas d'usage             | `CU-02`   | `docs/02-cas-usage.md`             |
 | `RG-nn`   | Règle de gestion        | `RG-05`   | `docs/02-cas-usage.md`             |
 | `TST-nn`  | Test automatisé         | `TST-07`  | `tests/` (attribut `[Trait]`)      |
 
+- `docs/01-besoin.md` reste **brut** (notes de la cliente, sans identifiants) : ne jamais le restructurer.
+  Les `BES` sont attribués à l'étape 2, chacun avec une citation exacte du besoin brut.
 - Chaque `CU` référence au moins un `BES`. Chaque `RG` référence un `CU`.
 - Chaque test porte `[Trait("Exigence", "RG-nn")]` (ou `CU-nn`) et `[Trait("Test", "TST-nn")]`.
 - Ne jamais inventer un identifiant sans l'ajouter au document source correspondant.

@@ -36,16 +36,18 @@ Pour chaque étape :
 | Étape | Prompt                 | Ce qu'on montre au client                                   |
 |-------|------------------------|-------------------------------------------------------------|
 | 1     | `/01-fondations`       | La solution .NET 8 vide, prête à recevoir le code           |
-| 2     | `/02-cas-usage`        | Les cas d'usage et règles extraits du besoin                |
+| 2     | `/02-cas-usage`        | Les notes en vrac devenues besoins, cas d'usage et règles   |
 | 3     | `/03-diagrammes`       | Les diagrammes Mermaid, construits étape par étape          |
 | 4     | `/04-domaine-tests`    | La logique du panier et les tests reliés aux règles          |
 | 5     | `/05-interface-blazor` | L'interface du panier, belle et intuitive                    |
 | 6     | `/06-tracabilite`      | Le fil de chaque besoin jusqu'à ses tests                    |
 | 7     | `/07-matrice-ecart`    | Ce qui est livré, partiel ou manquant par rapport au besoin |
 
-> **À savoir :** le besoin contient 10 points, mais le sprint 1 n'en livre que 8 (`BES-09` et `BES-10`
-> sont volontairement hors périmètre). La matrice d'écart doit les faire ressortir : c'est le moment
-> fort de la démo.
+> **À savoir :**
+> - Dans le besoin, la section « Nos besoins » est volontairement écrite en vrac, comme de vraies notes
+>   de cliente. Le prompt `/02-cas-usage` montre comment Copilot la transforme en besoins numérotés (`BES-nn`).
+> - Les notes contiennent deux demandes (panier conservé, courriel de confirmation) que le sprint 1 ne livre pas
+>   volontairement. La matrice d'écart doit les faire ressortir : c'est le moment fort de la démo.
 
 ## Exécuter localement (après l'étape 1)
 

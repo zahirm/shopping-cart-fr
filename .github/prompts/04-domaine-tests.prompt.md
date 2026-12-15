@@ -9,9 +9,11 @@ Implémente la logique métier dans `src/Panier.Domaine` en suivant :
 - le modèle de classes de [03-diagrammes.md](../../docs/03-diagrammes.md) (étape 4).
 
 ## Périmètre (sprint 1)
-- **Inclus** : `BES-01` à `BES-08` — catalogue, ajout, modification, code promo, livraison, taxes, récapitulatif, confirmation.
-- **Hors sprint** : `BES-09` (panier conservé) et `BES-10` (courriel). **Ne pas les implémenter** ;
-  ils seront relevés dans la matrice d'écart.
+- **Inclus** : les besoins de catalogue, ajout, modification des quantités, code promo, livraison, taxes,
+  récapitulatif et confirmation de commande.
+- **Hors sprint** : le panier conservé après fermeture de la page et le courriel de confirmation.
+  **Ne pas les implémenter** ; ils seront relevés dans la matrice d'écart.
+  Retrouve leurs identifiants `BES` dans [02-cas-usage.md](../../docs/02-cas-usage.md).
 
 ## À faire
 1. Types du domaine (`record` pour les valeurs), montants en **centimes entiers**.

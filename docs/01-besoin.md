@@ -3,7 +3,8 @@
 > **Statut :** version 1.0 — remis par le client au début du projet.
 > **Auteure :** la propriétaire de l'Épicerie fine Zava (entreprise et personnage fictifs).
 > Ce document est le **point de départ** de la démo : tout ce qui suit (cas d'usage, diagrammes, code,
-> tests, traçabilité, matrice d'écart) doit pouvoir être relié à un besoin `BES-nn` ci-dessous.
+> tests, traçabilité, matrice d'écart) doit pouvoir être relié à ce document.
+> Les besoins y sont exprimés **tels que le client les a formulés** : les structurer fait partie de la démo.
 
 ---
 
@@ -26,19 +27,37 @@ On veut que ce soit **beau, clair et rapide à comprendre**, même pour quelqu'u
 
 ## 3. Nos besoins
 
-| ID       | Besoin                                                                                                                                                         |
-|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `BES-01` | **Voir le catalogue.** Le client voit nos produits sous forme de cartes : nom, courte description, prix et une étiquette « Nouveau » ou « Populaire » si applicable. |
-| `BES-02` | **Ajouter au panier.** Un clic sur « Ajouter » met le produit dans le panier. Si le produit y est déjà, on augmente simplement la quantité.                    |
-| `BES-03` | **Modifier le panier.** Le client peut augmenter, diminuer ou retirer un produit. On limite à **10 unités par produit** (nos stocks sont petits).              |
-| `BES-04` | **Code promo.** Le client peut entrer un code promo. Pour le lancement, `ZAVA10` donne **10 % de rabais** sur les produits. Un seul code à la fois. Un code invalide affiche un message clair. |
-| `BES-05` | **Livraison.** La livraison coûte **9,95 $**. Elle est **gratuite dès 75 $ d'achats** (montant des produits après rabais).                                     |
-| `BES-06` | **Taxes du Québec.** On applique la **TPS (5 %)** et la **TVQ (9,975 %)** sur les produits après rabais **et** sur la livraison. Chaque taxe est affichée séparément, arrondie au cent. |
-| `BES-07` | **Récapitulatif clair.** Le panneau du panier est toujours visible et montre : sous-total, rabais, livraison, TPS, TVQ et **total**. Les montants sont en dollars canadiens (`12,50 $`). |
-| `BES-08` | **Confirmer la commande.** Un bouton « Passer la commande » affiche un numéro de commande et vide le panier. Le paiement n'est **pas** géré en ligne pour l'instant : on appelle le client. |
-| `BES-09` | **Garder le panier.** Si le client ferme la page et revient plus tard, il retrouve son panier.                                                                 |
-| `BES-10` | **Courriel de confirmation.** Le client reçoit un courriel récapitulatif après sa commande.                                                                   |
+*(Notes prises par la propriétaire après une rencontre avec son équipe — telles quelles.)*
 
+Bon, alors voilà ce qu'on aimerait. En arrivant sur la page, le monde devrait voir tout de suite nos produits,
+idéalement en petites cartes comme sur les beaux sites, avec le nom, le prix et une petite description.
+Ce serait cool de pouvoir mettre une étiquette sur certains, genre « Nouveau » ou « Populaire ».
+
+Il faut un bouton pour ajouter au panier, évidemment. Si la personne clique deux fois sur le même sirop,
+je ne veux pas voir deux lignes de sirop, juste la quantité qui monte. Dans le panier, il faut pouvoir
+changer les quantités (plus, moins) ou enlever un produit complètement. Attention par contre : on a de
+petits stocks, donc pas plus de 10 du même produit par commande.
+
+Le panier, j'aimerais qu'il soit toujours à côté, qu'on n'ait pas à changer de page pour le voir.
+Et surtout qu'on voie clairement combien ça coûte : le sous-total, le rabais s'il y en a un, la livraison,
+les taxes, et le total final. En dollars, à la québécoise (12,50 $, pas $12.50).
+
+Pour le lancement, on veut faire une promo : le code ZAVA10 qui donne 10 % sur les produits
+(pas sur la livraison, quand même). Un seul code à la fois. Si quelqu'un tape n'importe quoi,
+il faut lui dire gentiment que le code ne marche pas.
+
+La livraison, c'est 9,95 $. Mais à partir de 75 $ d'achats, c'est gratuit — Karl me dit que ça
+devrait être calculé après le rabais, je pense qu'il a raison.
+
+Les taxes… TPS 5 % et TVQ 9,975 %, comme d'habitude. Notre comptable insiste : ça s'applique sur
+les produits (après rabais) et aussi sur la livraison, et il veut voir les deux taxes séparément,
+arrondies au cent.
+
+Quand le client est prêt, il clique sur « Passer la commande », on lui donne un numéro de commande
+et le panier se vide. Pas de paiement en ligne pour l'instant, on le rappelle pour ça.
+
+Ah, et deux autres affaires que les clients nous demandent souvent : pouvoir fermer la page et
+retrouver leur panier plus tard, et recevoir un courriel de confirmation avec le résumé de la commande.
 ## 4. Nos contraintes
 
 - Tout doit être en **français**.

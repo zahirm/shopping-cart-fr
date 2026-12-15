@@ -12,7 +12,7 @@ Sources : [01-besoin.md](../../docs/01-besoin.md), [02-cas-usage.md](../../docs/
 
 ## Contenu attendu
 1. **Résumé pour le client** (5 lignes max, sans jargon).
-2. **Matrice** — une ligne par besoin `BES-01` à `BES-10` :
+2. **Matrice** — une ligne par besoin `BES` défini dans `docs/02-cas-usage.md` :
    | Besoin | Statut | Preuve (CU / RG / TST) | Écart constaté | Action recommandée |
    Statuts : ✅ Couvert · 🟡 Partiel · ❌ Non livré.
 3. **Contraintes et critères de réussite** (sections 4 et 6 du besoin) évalués de la même façon.
