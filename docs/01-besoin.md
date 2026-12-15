@@ -23,7 +23,7 @@ comme sur les beaux sites, avec le nom, le prix et une petite description. Ce se
 étiquette sur certains, genre « Nouveau » ou « Populaire ».
 
 Il faut un bouton pour ajouter au panier, évidemment. Si la personne clique deux fois sur le même sirop, je ne veux
-pas voir deux lignes de sirop, juste la quantité qui monte. Dans le panier, il faut pouvoir changer les quantités
+pas avoir deux lignes de sirop, juste la quantité qui monte. Dans le panier, il faut pouvoir changer les quantités
 (plus, moins) ou enlever un produit au complet. Attention par contre, on a de petits stocks, donc pas plus de 10 du
 même produit par commande.
 
@@ -32,12 +32,10 @@ voie clairement combien ça coûte : le sous-total, le rabais s'il y en a un, la
 En dollars à la québécoise (12,50 $, pas $12.50). D'ailleurs tout le site doit être en français, et il faut que
 ça marche sur un téléphone aussi, la moitié de nos clients vont commander de leur cell.
 
-Pour le lancement on veut faire une promo : le code ZAVA10 qui donne 10 % sur les produits (pas sur la livraison,
-quand même). Un seul code à la fois. Si quelqu'un tape n'importe quoi, il faut lui dire gentiment que le code ne
+Pour le lancement on veut faire une promo : le code ZAVA10 qui donne 10 % sur les produits (pas sur la livraison). Un seul code à la fois. Si quelqu'un tape n'importe quoi, il faut lui dire gentiment que le code ne
 marche pas.
 
-La livraison c'est 9,95 $. Mais à partir de 75 $ d'achats c'est gratuit. Karl me dit que ça devrait être calculé
-après le rabais, je pense qu'il a raison.
+La livraison c'est 9,95 $. Mais à partir de 75 $ d'achats c'est gratuit. On en a discuté avec l'équipe et je pense que ça devrait être calculé après le rabais.
 
 Les taxes… TPS 5 % et TVQ 9,975 %, comme d'habitude. Notre comptable insiste : ça s'applique sur les produits
 (après le rabais) et aussi sur la livraison, et il veut voir les deux taxes séparément, arrondies au cent.
@@ -45,7 +43,7 @@ Les taxes… TPS 5 % et TVQ 9,975 %, comme d'habitude. Notre comptable insiste :
 J'ai fait un exemple à la main pour être sûre qu'on se comprend. Deux sirops d'érable ambré à 18,50 $ et un fromage
 cendré du terroir à 16 $, avec le code ZAVA10. Ça fait 53 $, moins 5,30 $ de rabais, donc 47,70 $. On ajoute la
 livraison à 9,95 $ parce que c'est en bas de 75 $, ça donne 57,65 $. TPS 2,88 $, TVQ 5,75 $. Total : 66,28 $.
-Si le site me donne pas la même chose, il y a un problème !
+Si le site me donne pas la même chose, il y a un problème.
 
 Quand le client est prêt, il clique sur « Passer la commande », on lui donne un numéro de commande et le panier se
 vide. Pas de paiement en ligne pour l'instant, on le rappelle pour ça. Et je ne veux surtout aucun numéro de carte
