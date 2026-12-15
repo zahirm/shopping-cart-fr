@@ -1,11 +1,12 @@
 ---
 agent: agent
-description: "Étape 3 — Construire les diagrammes Mermaid étape par étape à partir des cas d'usage."
+description: "Étape 5 — Construire les diagrammes Mermaid étape par étape à partir des cas d'usage."
 ---
-# Étape 3 — Diagrammes Mermaid, étape par étape
+# Étape 5 — Diagrammes Mermaid, étape par étape
 
-À partir de [01-besoin.md](../../docs/01-besoin.md) et [02-cas-usage.md](../../docs/02-cas-usage.md),
-crée `docs/03-diagrammes.md`. N'écris **aucun code applicatif**.
+À partir de [02-analyse-besoin.md](../../docs/02-analyse-besoin.md),
+[03-clarification.md](../../docs/03-clarification.md) et [04-cas-usage.md](../../docs/04-cas-usage.md),
+crée `docs/05-diagrammes.md`. N'écris **aucun code applicatif**.
 
 Pour chaque étape : une phrase « **Pourquoi ce diagramme ?** », le bloc ```` ```mermaid ````,
 puis 2-3 phrases « **Ce qu'on y lit** » qui citent les `BES`, `CU` ou `RG` concernés.
@@ -19,10 +20,10 @@ puis 2-3 phrases « **Ce qu'on y lit** » qui citent les `BES`, `CU` ou `RG` con
    - v2 : + application du code promo
    - v3 : + calcul de la livraison et des taxes, retour du récapitulatif
 4. **Modèle du domaine** (`classDiagram`) — produit, ligne de panier, panier, code promo, récapitulatif,
-   calculateur de taxes. Montants en **centimes entiers**. Ce modèle servira de plan pour l'étape 4.
+   calculateur de taxes. Montants en **centimes entiers**. Ce modèle servira de plan pour l'étape 6.
 5. **Cycle de vie du panier** (`stateDiagram-v2`) — vide, en cours, commande confirmée (puis retour à vide).
 6. **Ordre de calcul du total** (`flowchart TD`) — sous-total → rabais → livraison → TPS/TVQ → total,
-   avec l'exemple d'acceptation de `02-cas-usage.md` (66,28 $) en note.
+   avec l'exemple d'acceptation de `04-cas-usage.md` (66,28 $) en note.
 
 ## Règles
 - Flèches uniquement pour de vrais flux. Libellés courts, en français.

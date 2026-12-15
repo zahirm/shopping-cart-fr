@@ -1,19 +1,21 @@
 ---
 agent: agent
-description: "Étape 6 — Documenter la traçabilité BES → CU → RG → TST jusqu'au besoin d'origine."
+description: "Étape 8 — Documenter la traçabilité BES → CU → RG → TST jusqu'au besoin d'origine."
 ---
-# Étape 6 — Traçabilité jusqu'au besoin d'origine
+# Étape 8 — Traçabilité jusqu'au besoin d'origine
 
-Crée `docs/04-tracabilite.md` en te basant **sur ce qui existe réellement** dans le dépôt :
-- les besoins de [01-besoin.md](../../docs/01-besoin.md) ;
-- les cas d'usage et règles de [02-cas-usage.md](../../docs/02-cas-usage.md) ;
+Crée `docs/06-tracabilite.md` en te basant **sur ce qui existe réellement** dans le dépôt :
+- les citations de [02-analyse-besoin.md](../../docs/02-analyse-besoin.md) vérifiées dans [01-besoin.md](../../docs/01-besoin.md) ;
+- les décisions et questions ouvertes de [03-clarification.md](../../docs/03-clarification.md) ;
+- les cas d'usage et règles de [04-cas-usage.md](../../docs/04-cas-usage.md) ;
 - les tests sous `tests/` (recherche les attributs `[Trait("Exigence", …)]` et `[Trait("Test", …)]`).
 
 N'écris **aucun code** et ne modifie pas les tests.
 
 ## Contenu attendu
 1. **Comment lire ce document** (3 phrases).
-2. **Tableau de traçabilité** : `BES` → `CU` → `RG` → `TST` (nom du test + lien vers le fichier).
+2. **Tableau de traçabilité** : citation, `BES`, clarification éventuelle, `CU`, `RG`, code et `TST`
+   (nom du test et liens vers les fichiers d'implémentation et de test).
 3. **Graphe Mermaid** (`flowchart LR`) montrant la chaîne pour chaque besoin.
    Mettre en évidence (style différent) les besoins sans aucun test.
 4. **Anomalies détectées** :

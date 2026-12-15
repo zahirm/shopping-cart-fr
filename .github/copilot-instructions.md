@@ -5,11 +5,11 @@ Ce dépôt est une **démo pédagogique** destinée à des clients qui apprennen
 Il raconte une courte histoire fictive, du **besoin d'affaires** jusqu'à la **matrice d'écart** :
 
 1. Document de besoin (`docs/01-besoin.md`)
-2. Cas d'usage extraits du besoin (`docs/02-cas-usage.md`)
-3. Diagrammes Mermaid construits étape par étape (`docs/03-diagrammes.md`)
+2. Analyse (`docs/02-analyse-besoin.md`), clarification (`docs/03-clarification.md`) et cas d'usage (`docs/04-cas-usage.md`)
+3. Diagrammes Mermaid construits étape par étape (`docs/05-diagrammes.md`)
 4. Code + tests qui réalisent les cas d'usage (`src/`, `tests/`)
-5. Traçabilité jusqu'aux besoins d'origine (`docs/04-tracabilite.md`)
-6. Matrice d'écart : ce qui est couvert, partiel ou manquant (`docs/05-matrice-ecart.md`)
+5. Traçabilité jusqu'aux besoins d'origine (`docs/06-tracabilite.md`)
+6. Matrice d'écart : ce qui est couvert, partiel ou manquant (`docs/07-matrice-ecart.md`)
 
 L'application est une **interface de panier d'achat** simple, belle et intuitive, qui s'exécute **localement**.
 Tout le contenu (code, commentaires, documentation, messages d'interface) est rédigé **en français**.
@@ -21,15 +21,19 @@ Chaque étape est un fichier de prompt sous `.github/prompts/`, exécuté dans *
 | Ordre | Prompt                 | Produit                                          |
 |-------|------------------------|--------------------------------------------------|
 | 1     | `/01-fondations`       | Solution .NET 8, projets vides                   |
-| 2     | `/02-cas-usage`        | `docs/02-cas-usage.md` (BES + CU + RG)           |
-| 3     | `/03-diagrammes`       | `docs/03-diagrammes.md` (Mermaid)                |
-| 4     | `/04-domaine-tests`    | `src/Panier.Domaine` + tests xUnit               |
-| 5     | `/05-interface-blazor` | `src/Panier.Web` + tests bUnit                   |
-| 6     | `/06-tracabilite`      | `docs/04-tracabilite.md`                         |
-| 7     | `/07-matrice-ecart`    | `docs/05-matrice-ecart.md`                       |
+| 2     | `/02-analyse-besoin`   | `docs/02-analyse-besoin.md` (BES, CTR, CRS)      |
+| 3     | `/03-clarification`    | `docs/03-clarification.md` (questions et décisions) |
+| 4     | `/04-cas-usage`        | `docs/04-cas-usage.md` (CU, RG, acceptation)      |
+| 5     | `/05-diagrammes`       | `docs/05-diagrammes.md` (Mermaid)                |
+| 6     | `/06-domaine-tests`    | `src/Panier.Domaine` + tests xUnit               |
+| 7     | `/07-interface-blazor` | `src/Panier.Web` + tests bUnit                   |
+| 8     | `/08-tracabilite`      | `docs/06-tracabilite.md`                         |
+| 9     | `/09-matrice-ecart`    | `docs/07-matrice-ecart.md`                       |
 
 Chaque session repart des fichiers produits par les étapes précédentes : ne jamais supposer un contexte
-qui n'est pas écrit dans le dépôt.
+qui n'est pas écrit dans le dépôt. Si une source nécessaire manque, indique l'étape à exécuter et arrête-toi.
+Respecte les décisions confirmées à l'étape 3. Si une question ouverte bloque la réalisation,
+demande une clarification avant de coder la règle concernée.
 
 ## Histoire fictive (référence commune)
 « **Épicerie fine Zava** » est un petit commerce québécois qui veut permettre à ses clients
@@ -42,11 +46,11 @@ d'un vrai produit de marque ou d'une vraie personne. Préférer des noms génér
 ## Identifiants de traçabilité (obligatoires)
 | Préfixe   | Signification           | Exemple   | Où                                 |
 |-----------|-------------------------|-----------|------------------------------------|
-| `BES-nn`  | Besoin d'affaires       | `BES-03`  | `docs/02-cas-usage.md`             |
-| `CTR-nn`  | Contrainte              | `CTR-02`  | `docs/02-cas-usage.md`             |
-| `CRS-nn`  | Critère de réussite     | `CRS-01`  | `docs/02-cas-usage.md`             |
-| `CU-nn`   | Cas d'usage             | `CU-02`   | `docs/02-cas-usage.md`             |
-| `RG-nn`   | Règle de gestion        | `RG-05`   | `docs/02-cas-usage.md`             |
+| `BES-nn`  | Besoin d'affaires       | `BES-03`  | `docs/02-analyse-besoin.md`        |
+| `CTR-nn`  | Contrainte              | `CTR-02`  | `docs/02-analyse-besoin.md`        |
+| `CRS-nn`  | Critère de réussite     | `CRS-01`  | `docs/02-analyse-besoin.md`        |
+| `CU-nn`   | Cas d'usage             | `CU-02`   | `docs/04-cas-usage.md`             |
+| `RG-nn`   | Règle de gestion        | `RG-05`   | `docs/04-cas-usage.md`             |
 | `TST-nn`  | Test automatisé         | `TST-07`  | `tests/` (attribut `[Trait]`)      |
 
 - `docs/01-besoin.md` reste **brut** (courriel de la cliente, sans sections ni identifiants) : ne jamais le restructurer.

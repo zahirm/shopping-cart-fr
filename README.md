@@ -36,17 +36,19 @@ Pour chaque étape :
 | Étape | Prompt                 | Ce qu'on montre au client                                   |
 |-------|------------------------|-------------------------------------------------------------|
 | 1     | `/01-fondations`       | La solution .NET 8 vide, prête à recevoir le code           |
-| 2     | `/02-cas-usage`        | Les notes en vrac devenues besoins, cas d'usage et règles   |
-| 3     | `/03-diagrammes`       | Les diagrammes Mermaid, construits étape par étape          |
-| 4     | `/04-domaine-tests`    | La logique du panier et les tests reliés aux règles          |
-| 5     | `/05-interface-blazor` | L'interface du panier, belle et intuitive                    |
-| 6     | `/06-tracabilite`      | Le fil de chaque besoin jusqu'à ses tests                    |
-| 7     | `/07-matrice-ecart`    | Ce qui est livré, partiel ou manquant par rapport au besoin |
+| 2     | `/02-analyse-besoin`   | Les exigences reliées aux phrases du courriel              |
+| 3     | `/03-clarification`    | Les questions à poser et les décisions de la cliente       |
+| 4     | `/04-cas-usage`        | Les scénarios et les règles vérifiables                    |
+| 5     | `/05-diagrammes`       | Les diagrammes Mermaid, construits étape par étape          |
+| 6     | `/06-domaine-tests`    | La logique du panier et les tests reliés aux règles          |
+| 7     | `/07-interface-blazor` | L'interface du panier, belle et intuitive                    |
+| 8     | `/08-tracabilite`      | Le fil de chaque besoin jusqu'à ses tests                    |
+| 9     | `/09-matrice-ecart`    | Ce qui est livré, partiel ou manquant par rapport au besoin |
 
 > **À savoir :**
-> - Le besoin est volontairement un courriel écrit en vrac, sans sections ni numéros, comme un vrai message
->   de cliente. Le prompt `/02-cas-usage` montre comment Copilot en extrait les besoins (`BES`), contraintes,
->   critères de réussite, cas d'usage et règles.
+> - À l'étape 2, affichez le courriel et l'analyse côte à côte. À l'étape 3, jouez le rôle de la cliente :
+>   répondez aux questions ou reportez une décision. Vérifiez que Copilot a consigné vos réponses avant
+>   d'ouvrir la nouvelle session de l'étape 4.
 > - Le courriel contient deux demandes (panier conservé, courriel de confirmation) que le sprint 1 ne livre pas
 >   volontairement. La matrice d'écart doit les faire ressortir : c'est le moment fort de la démo.
 
