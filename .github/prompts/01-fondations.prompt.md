@@ -4,15 +4,15 @@ description: "Étape 1 — Créer la solution .NET 8 vide (domaine, web Blazor, 
 ---
 # Étape 1 — Fondations de la solution
 
-Tu prépares le squelette technique du projet décrit dans [01-besoin.md](../../docs/01-besoin.md).
+Prépare uniquement le squelette technique local. L'analyse du courriel appartient à l'étape suivante.
 Respecte les conventions de [copilot-instructions.md](../copilot-instructions.md). N'écris **aucune logique métier** à cette étape.
 
 ## À faire
 1. Créer `global.json` qui épingle le SDK .NET 8 (`8.0.400`, `rollForward: latestFeature`).
 2. Créer un `.gitignore` .NET (`dotnet new gitignore`).
 3. Créer la solution `Panier.sln` et les projets (tous en `net8.0`, nullables activés) :
-   - `src/Panier.Domaine` — bibliothèque de classes.
-   - `src/Panier.Web` — Blazor Web App, interactivité **Server**, sans pages d'exemple superflues.
+   - `src/Panier.Domaine` — bibliothèque de classes pour la logique métier, sans dépendance à l'interface.
+   - `src/Panier.Web` — Blazor Web App, interactivité **Server**, sans logique métier ni pages d'exemple superflues.
    - `tests/Panier.Domaine.Tests` — xUnit, référence `Panier.Domaine`.
    - `tests/Panier.Web.Tests` — xUnit + paquet `bunit`, référence `Panier.Web`.
 4. Ajouter `Panier.Web` → `Panier.Domaine` comme référence de projet.

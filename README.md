@@ -1,4 +1,4 @@
-# Panier « Épicerie fine Zava » — Démo GitHub Copilot de A à Z
+# Panier de A à Z — Démo GitHub Copilot
 
 Une démo guidée pour montrer à des équipes qui apprennent **GitHub Copilot** comment passer
 d'un **document de besoin** à une **matrice d'écart**, une étape à la fois, en passant par les cas d'usage,
@@ -11,10 +11,11 @@ L'application finale est un panier d'achat Blazor (.NET 8) simple et visuel, qui
 Au départ, le dépôt ne contient que :
 
 - le **besoin du client** : [docs/01-besoin.md](docs/01-besoin.md) ;
-- les **instructions Copilot** : [.github/copilot-instructions.md](.github/copilot-instructions.md) ;
+- les **conventions de travail** : [.github/copilot-instructions.md](.github/copilot-instructions.md) ;
 - **un prompt par étape** : [.github/prompts/](.github/prompts/).
 
-Tout le reste est produit en direct par Copilot, prompt par prompt, devant le client.
+Commencez par comparer les conventions et le courriel : les premières expliquent **comment travailler**,
+le second décrit **ce que veut la cliente**. Chaque prompt définit la tâche du moment.
 
 ## Prérequis
 
@@ -27,7 +28,7 @@ Tout le reste est produit en direct par Copilot, prompt par prompt, devant le cl
 Pour chaque étape :
 
 1. Ouvrez une **nouvelle session de chat** (bouton **+** dans la vue Chat).
-   → Copilot part d'un contexte vierge : il ne connaît que ce qui est écrit dans le dépôt.
+   → Les décisions doivent être consignées dans le dépôt pour être reprises dans la session suivante.
 2. Tapez le nom du prompt, par exemple `/01-fondations`, puis **Entrée**.
    → Copilot lit le prompt, les instructions et les fichiers des étapes précédentes.
 3. Relisez le résultat avec le client, puis faites un commit.
@@ -49,8 +50,8 @@ Pour chaque étape :
 > - À l'étape 2, affichez le courriel et l'analyse côte à côte. À l'étape 3, jouez le rôle de la cliente :
 >   répondez aux questions ou reportez une décision. Vérifiez que Copilot a consigné vos réponses avant
 >   d'ouvrir la nouvelle session de l'étape 4.
-> - Le courriel contient deux demandes (panier conservé, courriel de confirmation) que le sprint 1 ne livre pas
->   volontairement. La matrice d'écart doit les faire ressortir : c'est le moment fort de la démo.
+> - À l'étape 6, présentez les deux reports du [périmètre du sprint](.github/prompts/06-domaine-tests.prompt.md#périmètre-du-sprint-1).
+>   À l'étape 9, vérifiez qu'ils ressortent dans la matrice sans avoir été retirés de l'analyse.
 
 ## Exécuter localement (après l'étape 1)
 

@@ -1,33 +1,30 @@
 ---
 agent: agent
-description: "Étape 6 — Implémenter le domaine du panier et ses tests xUnit reliés aux règles RG."
+description: "Étape 6 — Implémenter le domaine et vérifier les règles avec xUnit."
 ---
-# Étape 6 — Domaine du panier + tests
+# Étape 6 — Domaine et tests
 
-Implémente la logique métier dans `src/Panier.Domaine` en suivant :
-- les règles de [04-cas-usage.md](../../docs/04-cas-usage.md) (`RG-nn`) ;
-- le modèle de classes de [05-diagrammes.md](../../docs/05-diagrammes.md) (diagramme 4).
+Lis [02-analyse-besoin.md](../../docs/02-analyse-besoin.md), [03-clarification.md](../../docs/03-clarification.md),
+[04-cas-usage.md](../../docs/04-cas-usage.md) et [05-diagrammes.md](../../docs/05-diagrammes.md).
+Vérifie que les projets de l'étape 1 existent.
 
-## Périmètre (sprint 1)
-- **Inclus** : les besoins de catalogue, ajout, modification des quantités, code promo, livraison, taxes,
-  récapitulatif et confirmation de commande.
-- **Hors sprint** : le panier conservé après fermeture de la page et le courriel de confirmation.
-  **Ne pas les implémenter** ; ils seront relevés dans la matrice d'écart.
-  Retrouve leurs identifiants `BES` dans [02-analyse-besoin.md](../../docs/02-analyse-besoin.md).
+## Périmètre du sprint 1
+Le report de la conservation du panier après fermeture et du courriel de confirmation est un choix
+de livraison, pas une exclusion de la cliente. Repère les `BES` correspondants dans l'analyse.
+Ne réalise pas ces deux demandes. Si un `CU` les regroupe avec d'autres actions, reporte uniquement
+les parties concernées. Préserve les exigences d'origine pour la matrice d'écart.
 
-## À faire
-1. Types du domaine (`record` pour les valeurs), montants en **centimes entiers**.
-2. Un catalogue en mémoire de 8 produits cohérents avec l'histoire, incluant *Sirop d'érable ambré* (1 850 ¢)
-   et *Fromage cendré du terroir* (1 600 ¢), certains marqués « Nouveau » ou « Populaire ».
-3. Le panier : ajouter, augmenter, diminuer, retirer, appliquer / retirer un code promo, calculer le récapitulatif.
-4. Erreurs explicites : quantité hors limites, produit inconnu, code promo invalide.
-5. Confirmation : produit un numéro de commande lisible (ex. `ZAVA-2026-0001`) et vide le panier.
-
-## Tests (`tests/Panier.Domaine.Tests`)
-- Chaque méthode de test porte `[Trait("Exigence", "RG-nn")]` (ou `CU-nn`) **et** `[Trait("Test", "TST-nn")]`.
-- Pour chaque règle : cas nominal, limites (`[Theory]`, ex. 1 / 10 / 11 unités, 74,99 $ / 75,00 $) et cas d'échec.
-- Un test d'acceptation qui reproduit **exactement** l'exemple d'acceptation de `04-cas-usage.md` : total **66,28 $**.
+## Réalisation
+1. Pour chaque `CU` retenu, relève les `RG` applicables et vérifie les décisions confirmées.
+   Si une limite, une formule ou un arrondi nécessaire reste ambigu, retourne à la clarification.
+2. Dans `tests/Panier.Domaine.Tests`, écris les tests xUnit des comportements publics.
+   Déduis les résultats attendus des sources, jamais de l'implémentation. Pour chaque seuil,
+   teste les valeurs juste en dessous, au seuil et juste au-dessus, ainsi que les erreurs pertinentes.
+3. Dans `src/Panier.Domaine`, implémente ces comportements en t'appuyant sur le modèle de classes.
+   Centralise les calculs et validations dans le domaine. Prépare des données fictives en mémoire
+   qui permettent de rejouer à l'identique l'exemple de la cliente.
+4. Ajoute un test d'acceptation qui compare chaque montant intermédiaire et le total au scénario de l'étape 4.
 
 ## Vérification
-- `dotnet test` : tous les tests passent.
-- Termine par un tableau `TST-nn` → nom du test → `RG`/`CU` couverts.
+Exécute `dotnet test` et présente les résultats avec les liens `TST` → `RG` ou `CU`.
+Indique séparément les demandes reportées et les règles encore bloquées.

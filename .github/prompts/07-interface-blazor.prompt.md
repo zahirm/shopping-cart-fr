@@ -1,36 +1,26 @@
 ---
 agent: agent
-description: "Étape 7 — Construire l'interface Blazor du panier (simple, belle, intuitive) et ses tests bUnit."
+description: "Étape 7 — Construire l'interface Blazor à partir des scénarios et la tester avec bUnit."
 ---
-# Étape 7 — Interface du panier (Blazor)
+# Étape 7 — Interface Blazor et tests
 
-Construis l'interface dans `src/Panier.Web` en utilisant **uniquement** le domaine de `src/Panier.Domaine`
-(aucun calcul de prix ou de taxe dans les composants). Respecte les normes d'interface de
-[copilot-instructions.md](../copilot-instructions.md).
-Utilise [04-cas-usage.md](../../docs/04-cas-usage.md) pour les scénarios et les identifiants des tests.
+Lis [02-analyse-besoin.md](../../docs/02-analyse-besoin.md), [03-clarification.md](../../docs/03-clarification.md)
+et [04-cas-usage.md](../../docs/04-cas-usage.md). Inspecte `src/Panier.Domaine` et ses tests.
+Reprends le [périmètre du sprint 1](06-domaine-tests.prompt.md#périmètre-du-sprint-1) sans exécuter ce prompt.
 
-## Écran attendu (une seule page)
-- **En-tête** : nom « Épicerie fine Zava », slogan court, bandeau en dégradé indigo → cyan.
-- **Catalogue** : grille de cartes arrondies — nom, description, prix, étiquette pilule
-  « Nouveau » / « Populaire », bouton « Ajouter ».
-- **Panneau panier** toujours visible (à droite sur grand écran, en bas sur téléphone) :
-  - lignes avec boutons − / + et « Retirer », bouton + désactivé à 10 unités ;
-  - champ code promo avec message de succès ou d'erreur clair ;
-  - récapitulatif : sous-total, rabais, livraison (« Gratuite » si applicable), TPS, TVQ, **total** ;
-  - indice « Plus que X $ pour la livraison gratuite » ;
-  - bouton « Passer la commande » → message de confirmation avec le numéro de commande.
-- État vide accueillant (« Votre panier est vide ») quand il n'y a rien.
-
-## Contraintes
-- Culture `fr-CA` pour l'affichage des montants (`12,50 $`).
-- CSS isolé (`*.razor.css`), aucune bibliothèque UI externe ni CDN.
-- Accessible : `aria-label` sur les boutons-icônes, focus visible, contraste suffisant.
-- Le panier conservé et le courriel de confirmation restent **hors sprint** : ne pas les implémenter.
-
-## Tests (`tests/Panier.Web.Tests`, bUnit)
-- Traits `[Trait("Exigence", "CU-nn")]` et `[Trait("Test", "TST-nn")]` (continuer la numérotation de l'étape 6).
-- Couvrir : rendu du catalogue, ajout au panier, limite de quantité, code promo invalide, confirmation de commande.
+1. Associe chaque `CU` retenu aux actions, informations affichées et états de l'interface.
+   Déduis les libellés, les formats et les comportements des sources et des décisions confirmées.
+   Signale tout écart avec le domaine au lieu de le contourner.
+2. Construis dans `src/Panier.Web` une interface simple et intuitive conforme aux
+   [normes visuelles et d'accessibilité](../copilot-instructions.md). Adapte la disposition aux appareils
+   visés. Rends les actions principales faciles à repérer et les erreurs faciles à corriger.
+3. Utilise les données, résultats et validations du domaine. Ne recopie ni calcul, ni seuil, ni valeur
+   d'exemple dans les composants. Ne présente pas une action reportée comme disponible.
+4. Dans `tests/Panier.Web.Tests`, teste avec bUnit les interactions et leurs effets visibles, y compris
+   les limites et les erreurs prévues par les scénarios. Relie chaque test à son `CU` et poursuis
+   la numérotation des `TST` du domaine sans doublon.
 
 ## Vérification
-- `dotnet test` : tous les tests passent.
-- `dotnet run --project src/Panier.Web`, ouvre la page et rejoue l'exemple d'acceptation de `04-cas-usage.md` : le total affiché doit être **66,28 $**.
+Exécute `dotnet test`, puis `dotnet run --project src/Panier.Web`. Dans le navigateur, rejoue le scénario
+d'acceptation de l'étape 4 et compare chaque montant affiché à la valeur attendue. Vérifie les formats
+d'écran demandés et la navigation au clavier. Indique les résultats et les vérifications non réalisées.

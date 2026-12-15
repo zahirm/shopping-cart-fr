@@ -4,7 +4,8 @@ description: "Étape 2 — Extraire les exigences du courriel de la cliente, ave
 ---
 # Étape 2 — Analyse du besoin
 
-Lis le courriel [01-besoin.md](../../docs/01-besoin.md) sans le modifier.
+Utilise uniquement le courriel [01-besoin.md](../../docs/01-besoin.md) comme source des exigences.
+Ne le modifie pas. N'utilise ni le guide de démo ni les prompts suivants pour compléter les réponses.
 Crée uniquement `docs/02-analyse-besoin.md`. Ne rédige pas encore les cas d'usage ni les règles de gestion.
 
 1. Résume en deux phrases le problème du commerce et le résultat recherché.
